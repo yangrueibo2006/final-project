@@ -1,0 +1,5 @@
+inventory
+inv_check
+checker
+*.o
+*.exe
