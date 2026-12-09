@@ -80,7 +80,8 @@ static int check_items(const Cart *c, const Store *st){
 	for(it = c->items; it != NULL; it = it->next){
 		const Product *p = store_find(st, it->pid);
 		if(p->price < 0){
-			puts("ERR NO_PRICE"); return 0;
+			puts("ERR NO_PRICE");
+			return 0;
 		}
 		if(product_stock(p) < it->qty){
 			printf("ERR INSUFFICIENT %s\n", it->pid);
@@ -99,12 +100,14 @@ void cart_checkout(Carts *cs, Store *st, const char *cid){
 		pp = &(*pp)->next;
 	}
 	if(*pp == NULL){
-		puts("ERR NO_CART"); return;
+		puts("ERR NO_CART");
+		return;
 	}
 	c = *pp;
 	*pp = c->next;
 	if(!check_items(c, st)){
-		cart_free(c); return;
+		cart_free(c);
+		return;
 	}
 	printf("RECEIPT %s\n", c->id);
 	for(it = c->items; it != NULL; it = it->next){
