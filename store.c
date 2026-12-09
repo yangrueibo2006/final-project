@@ -15,7 +15,7 @@ void store_free(Store *s){
 		while(p->head != NULL){
 			Batch *b = p->head;
 			p->head = b->next;
-            		free(b);
+            free(b);
 		}
 		free(p);
 	}
