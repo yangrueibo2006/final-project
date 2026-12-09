@@ -53,7 +53,9 @@ int storage_load(Store *s, const char *path){
 	Store t;
 	char line[256];
 	int i, n, c;
-	if (fp == NULL) return -1;
+	if(fp == NULL){
+		return -1;
+	}
 	store_init(&t);
 	read_line(fp, line, sizeof line);
 	sscanf(line, "NEXT_BATCH %d", &t.next_batch_id);
