@@ -86,7 +86,7 @@ int main(void){
 		}
 		else if(strcmp(cmd, "QUIT") == 0){
 			store_free(&store);
-			store_free(&store);
+			carts_free(&carts);
 			puts("BYE");
 			return 0;
 		}
