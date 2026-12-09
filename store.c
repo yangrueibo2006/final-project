@@ -24,7 +24,9 @@ void store_free(Store *s){
 Product *store_find(const Store *s, const char *pid){
 	Product *p;
 	for(p = s->products; p != NULL; p = p->next){
-		if (strcmp(p->id, pid) == 0) return p;
+		if(strcmp(p->id, pid) == 0){
+            return p;
+		}
 	}
 	return NULL;
 }
