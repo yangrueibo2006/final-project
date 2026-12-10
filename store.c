@@ -70,7 +70,10 @@ void product_add_batch(Product *p, int id, int qty, int cost){
 	if (b == NULL){
 		exit(1);
 	}
-	b->id = id; b->qty = qty; b->cost = cost; b->next = NULL;
+	b->id = id;
+	b->qty = qty;
+	b->cost = cost;
+	b->next = NULL;
 	if(p->tail == NULL){
 		p->head = b;
 	}else{
